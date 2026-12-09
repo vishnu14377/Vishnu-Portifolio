@@ -1,0 +1,19 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Environment files (the site needs none; keep any local ones out of git)
+.env*
+!.env.example
+
+# Tooling output, should any be introduced later
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+.vercel/

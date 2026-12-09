@@ -35,12 +35,11 @@ The whole site is one file, `index.html`, with inline CSS and inline vanilla Jav
 | Track Record | `#experience` | Four-role experience timeline followed by a certifications list | `exps` array; certifications are static markup |
 | Contact | `#contact` | Email, LinkedIn, GitHub and phone links | Static markup |
 
-Projects featured on the page: Synthetic Claims Bench, Kazu NLP Pipeline, Coder Buddy, RAG Medical Chatbot, Vertex AI ML Platform, Knowledge Graph System and Mu-Website. Related public repositories:
+Projects featured on the page: Synthetic Claims Bench, Kazu NLP Pipeline, Coder Buddy, RAG Medical Chatbot, Vertex AI ML Platform, Knowledge Graph System and Mu-Website. Cards that link to a public repository:
 
 - [synthetic-claims-bench](https://github.com/vishnu14377/synthetic-claims-bench)
 - [kazu-pipeline](https://github.com/vishnu14377/kazu-pipeline)
 - [coder-buddy](https://github.com/vishnu14377/coder-buddy)
-- [RAG-based-medical-chatbot-](https://github.com/vishnu14377/RAG-based-medical-chatbot-)
 
 ## Architecture
 
@@ -198,7 +197,6 @@ It does not check external links, accessibility, rendering or performance.
 
 - Animations do not respect `prefers-reduced-motion`.
 - The hero speedometer and cursor `requestAnimationFrame` loops run on every frame at all viewport widths, including when CSS hides them at 960 px and below, so hiding them saves no CPU or battery.
-- The Mu-Website project card links to `github.com/vishnu14377/Mu-Website`, which is not a public repository; the link returns 404.
 - On wide viewports the system cursor is hidden (`cursor: none`) in favour of the custom cursor. The hero and contact buttons also set `cursor: none` and are not reset by the 960 px breakpoint, so on narrow desktop windows the pointer disappears over those buttons.
 - No meta description, Open Graph tags or favicon are defined.
 - Projects, skills and experience are not visible to visitors or crawlers without JavaScript.

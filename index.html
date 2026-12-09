@@ -226,7 +226,7 @@ footer{padding:24px 60px;border-top:4px solid transparent;border-image:repeating
       <span class="line"><span class="fire-text">AI at Full Speed.</span></span>
       <span class="line"><span>No Brakes.</span></span>
     </h1>
-    <p class="desc">6+ years building production ML systems, generative AI, and agentic workflows at Johnson & Johnson, Broadcom, TCS, and Cognizant. Fast lanes: GCP, AWS, Azure.</p>
+    <p class="desc">Nearly 8 years building production ML systems, generative AI, and agentic workflows at Johnson & Johnson, Broadcom, TCS, and Cognizant. Fast lanes: GCP, AWS, Azure.</p>
     <div class="btn-row">
       <a href="#projects" class="btn-nitro primary"><span class="ico">🏁</span> Explore Work</a>
       <a href="https://github.com/vishnu14377" target="_blank" class="btn-nitro ghost"><span class="ico">⚡</span> GitHub</a>
@@ -279,7 +279,7 @@ footer{padding:24px 60px;border-top:4px solid transparent;border-image:repeating
     <p>Looking for collaborations, consulting gigs, or full-time roles in AI/ML engineering, GenAI, and data engineering.</p>
     <div class="contact-row">
       <a href="mailto:vvr777.t&#64;gmail.com" class="contact-btn">✉ vvr777.t&#64;gmail.com</a>
-      <a href="https://www.linkedin.com/in/vishnutallapareddy-860b63170" target="_blank" class="contact-btn">⊡ LinkedIn</a>
+      <a href="https://www.linkedin.com/in/vishnu-tallapareddy-860b63170" target="_blank" class="contact-btn">⊡ LinkedIn</a>
       <a href="https://github.com/vishnu14377" target="_blank" class="contact-btn">⌥ GitHub</a>
       <a href="tel:+13802319806" class="contact-btn">✆ Call</a>
     </div>
@@ -370,6 +370,7 @@ f++;requestAnimationFrame(draw)}draw()})();
 
 // ====== PROJECTS ======
 const projects=[
+{id:'synth',lane:'SYNTHETIC DATA / GEN AI',color:'#b388ff',title:'Synthetic Claims Bench',desc:'Benchmarks Gaussian Copula, CTGAN, TVAE and a conditional TabDDPM-style diffusion model on 30K real hospital patients (30-day readmission). The diffusion model ranked first, keeping 73% of the real model\'s predictive lift while passing a privacy gate that caught TVAE memorizing. SageMaker Spot training + Bayesian HPO.',tech:['PyTorch','SDV','CTGAN','Diffusion','SageMaker','HPO'],gh:'https://github.com/vishnu14377/synthetic-claims-bench',anim:'diffusion'},
   {id:'kazu',lane:'NLP / BIOMEDICAL',color:'#00d4ff',title:'Kazu NLP Pipeline',desc:'Full-stack NLP pipeline for phenotype ontology parsing. Entity recognition & ontology mapping with TTL/RDF output and frontend visualization.',tech:['Python','Kazu','NLP','NER','RDF','React'],gh:'https://github.com/vishnu14377/kazu-pipeline',anim:'ontology'},
   {id:'coder',lane:'AGENTIC AI',color:'#ff6a00',title:'Coder Buddy — AI Dev Assistant',desc:'Multi-agent AI coding assistant. Planner → Architect → Coder → Q&A agents transform natural language into working projects via React dashboard with WebSocket.',tech:['LangGraph','Python','React','FastAPI','WebSocket','Gemini'],gh:'https://github.com/vishnu14377/coder-buddy',anim:'agents'},
   {id:'rag',lane:'GENERATIVE AI / RAG',color:'#ff2d55',title:'RAG Medical Chatbot',desc:'Retrieval-Augmented Generation chatbot for medical queries. Vector embeddings + LLM inference for context-aware medical information from research docs.',tech:['RAG','LangChain','VectorDB','Python','LLM','Flask'],gh:'https://github.com/vishnu14377/RAG-based-medical-chatbot-',anim:'rag'},
@@ -409,6 +410,12 @@ ctx.fillStyle='#00d4ff12';ctx.fillRect(w*.76,h*.22,w*.2,h*.56);ctx.strokeStyle='
 const lines=Math.floor(t*.8)%5+2;for(let i=0;i<lines;i++){ctx.fillStyle='#00d4ff28';ctx.fillRect(w*.78,h*.27+i*13,w*.16*(i<lines-1?1:.55),5)}
 ctx.fillStyle='#00d4ff66';ctx.font='6px Orbitron';ctx.fillText('LLM OUT',w*.86,h-6);
 const ap=(t*.5)%1;[[w*.07+48,h*.42,cx-85,h*.42],[cx+85,h*.42,w*.76,h*.42]].forEach(([x1,y1,x2,y2])=>{ctx.beginPath();ctx.setLineDash([3,3]);ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle='#ffffff15';ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(x1+(x2-x1)*ap,y1,2,0,Math.PI*2);ctx.fillStyle='#ffd700';ctx.fill()})},
+diffusion:()=>{const pts=Array.from({length:70},(_,i)=>{const pos=i%5===0;const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());
+return{nx:Math.random()*w,ny:Math.random()*h,tx:(pos?w*.72:w*.32)+Math.cos(a)*r*(pos?w*.1:w*.18),ty:h*.55+Math.sin(a)*r*h*.28,pos}});
+return()=>{ctx.clearRect(0,0,w,h);const cyc=(f%360)/360;const k=cyc<.15?0:cyc>.85?1:(cyc-.15)/.7;const e=k*k*(3-2*k);
+pts.forEach(p=>{const x=p.nx+(p.tx-p.nx)*e,y=p.ny+(p.ty-p.ny)*e;ctx.beginPath();ctx.arc(x,y,p.pos?3:2.2,0,Math.PI*2);ctx.fillStyle=p.pos?'#ff2d55aa':'#b388ff88';ctx.fill()});
+ctx.fillStyle='#b388ff99';ctx.font='6.5px Orbitron';ctx.textAlign='left';ctx.fillText(`DENOISE STEP ${Math.round((1-e)*500)}/500`,10,18);
+ctx.fillStyle='#ff2d5599';ctx.fillText('● READMIT <30D',10,30);if(cyc>.85){ctx.fillStyle='#00ff87aa';ctx.fillText('PRIVACY GATE: PASS',w-100,18)}}},
 pipeline:()=>{const st=['INGEST','FEAT','TRAIN','EVAL','DEPLOY'];const sw=w/st.length;
 return()=>{ctx.clearRect(0,0,w,h);const t=f*.015;
 st.forEach((s,i)=>{const sx=i*sw+sw/2;const act=Math.floor(t*.5)%st.length===i;
@@ -472,6 +479,7 @@ const exps=[
   {co:'Tata Consultancy Services',role:'Data Engineer',when:'FEB 2022 – JUN 2023',desc:'AI recommendation engine (Java/Spring Boot), real-time ML APIs, collaborative filtering + RL, fraud detection & credit risk on banking data.',color:'#ff2d55'},
   {co:'Cognizant',role:'Celonis Data Engineer → Data Engineer',when:'MAY 2019 – JAN 2022',desc:'End-to-end process mining for P2P, AP, O2C, R2R. ETL pipelines, Celonis dashboards, SAP integrations, data validation APIs (40% quality improvement).',color:'#ffd700'}
 ];
+const expColors=['#ff2d55','#ff6a00','#00d4ff','#00ff87'];exps.forEach((e,i)=>{e.color=e.color||expColors[i%expColors.length]});
 const tlEl=document.getElementById('timeline');
 exps.forEach((e,i)=>{const it=document.createElement('div');it.className='tl-item';it.style.transitionDelay=(i*.12)+'s';
 it.innerHTML=`<div class="tl-marker" style="background:${e.color};box-shadow:0 0 12px ${e.color}"></div>
@@ -479,4 +487,8 @@ it.innerHTML=`<div class="tl-marker" style="background:${e.color};box-shadow:0 0
 tlEl.appendChild(it)});
 
 // ====== REVEAL ======
-const ro=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('vis')})},{
+const ro=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('vis')})},{threshold:.1});
+document.querySelectorAll('.reveal,.tl-item').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
